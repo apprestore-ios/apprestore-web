@@ -1,0 +1,18 @@
+name: apprestore
+
+services:
+  apprestore:
+    image: ghcr.io/apprestore-ios/apprestore-web:latest
+    container_name: apprestore
+    command: ["--public"]
+    # An HTTPS reverse proxy on the host connects to this port.
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - apprestore-data:/data
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+volumes:
+  apprestore-data:
+    name: apprestore-data

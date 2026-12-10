@@ -1,0 +1,15 @@
+name: apprestore
+
+services:
+  apprestore:
+    image: ghcr.io/apprestore-ios/apprestore-web:latest
+    container_name: apprestore
+    network_mode: host
+    volumes:
+      - apprestore-data:/data
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+volumes:
+  apprestore-data:
+    name: apprestore-data
