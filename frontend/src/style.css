@@ -109,6 +109,9 @@
   --shadow: 0 24px 60px #000000a0;
   --overlay: #05030fb3;
   color-scheme: dark;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 12% 0%, #5141a52b 0, transparent 38%), radial-gradient(ellipse at 90% 15%, #126c9c20 0, transparent 32%);
+  background-attachment: fixed;
 }
 * {
   box-sizing: border-box;
@@ -933,23 +936,6 @@ a.button {
 }
 
 /* AppRestore glass visual refresh: richer dark surfaces and safer responsive controls. */
-:root[data-theme='dark'] {
-  --bg: #090b16;
-  --surface: #121727;
-  --text: #f4f6ff;
-  --muted: #a4aec7;
-  --line: #56617d;
-  --subtle-line: #28334b;
-  --accent: #a99bff;
-  --primary: #7658f6;
-  --soft: #1a2235;
-  --navigation-bg: #151d30;
-  --selected: #25264a;
-  --shadow: 0 24px 70px #00000070;
-  background-color: var(--bg);
-  background-image: radial-gradient(ellipse at 12% 0%, #5141a52b 0, transparent 38%), radial-gradient(ellipse at 90% 15%, #126c9c20 0, transparent 32%);
-  background-attachment: fixed;
-}
 :root[data-theme='dark'] body { background: transparent; }
 :root[data-theme='dark'] .panel,
 :root[data-theme='dark'] .dialog,
