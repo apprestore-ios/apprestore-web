@@ -34,75 +34,75 @@ watch(
 </script>
 
 <template>
-  <main class="welcome">
-    <div class="intro">
-      <h1>{{ t.title }}</h1>
-      <p>{{ t.intro }}</p>
-    </div>
+  <main class="welcome signin">
     <section class="panel login-panel">
-      <div class="login-heading">
-        <span class="section-icon"><Icon name="lock" :size="25" /></span>
-        <h2>{{ t.signInTitle }}</h2>
-      </div>
-      <p>{{ t.signInText }}</p>
+      <button
+        v-if="session.twoFactor"
+        class="back-link login-back"
+        type="button"
+        @click="session.restartLogin"
+      >
+        <Icon name="back" :size="20" />
+        {{ t.back }}
+      </button>
+      <img class="login-logo" src="/logo.svg" alt="" width="64" height="64" />
+      <h1 class="login-title">{{ t.signInTitle }}</h1>
+      <p class="login-text">{{ t.signInText }}</p>
       <div v-if="session.busy" class="login-progress" role="status" aria-live="polite">
         <span class="spinner"></span>
         <span>{{ t.signingIn }}</span>
       </div>
       <form v-else @submit.prevent="" @keydown.enter="enter">
-        <template v-if="!session.savedVerification">
-          <label>
-            {{ t.loginIdentifier }}
-            <span class="required">*</span>
+        <div v-if="!session.savedVerification" class="field-group">
+          <input
+            v-model="session.form.email"
+            type="text"
+            :aria-label="t.loginIdentifier"
+            :placeholder="t.loginIdentifier"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="320"
+          />
+          <span class="password-field">
             <input
-              v-model="session.form.email"
-              type="text"
-              autocomplete="username"
+              id="login-password"
+              v-model="session.form.password"
+              :type="passwordVisible ? 'text' : 'password'"
+              :aria-label="t.password"
+              :placeholder="t.password"
+              autocomplete="current-password"
               autocapitalize="none"
               spellcheck="false"
-              maxlength="320"
+              maxlength="1024"
             />
-          </label>
-          <label for="login-password">
-            {{ t.password }}
-            <span class="required">*</span>
-            <span class="password-field">
-              <button
-                class="icon-button text-button password-toggle"
-                type="button"
-                :aria-label="passwordVisible ? t.hidePassword : t.showPassword"
-                :title="passwordVisible ? t.hidePassword : t.showPassword"
-                :aria-pressed="passwordVisible"
-                aria-controls="login-password"
-                @keydown.enter.stop
-                @mousedown.prevent
-                @click="passwordVisible = !passwordVisible"
-              >
-                <Icon :name="passwordVisible ? 'eyeOff' : 'eye'" />
-              </button>
-              <input
-                id="login-password"
-                v-model="session.form.password"
-                :type="passwordVisible ? 'text' : 'password'"
-                autocomplete="current-password"
-                autocapitalize="none"
-                spellcheck="false"
-                maxlength="1024"
-              />
-            </span>
-          </label>
-        </template>
-        <label v-if="session.twoFactor">
-          {{ t.code }}
-          <span class="required">*</span>
+            <button
+              class="icon-button text-button password-toggle"
+              type="button"
+              :aria-label="passwordVisible ? t.hidePassword : t.showPassword"
+              :title="passwordVisible ? t.hidePassword : t.showPassword"
+              :aria-pressed="passwordVisible"
+              aria-controls="login-password"
+              @keydown.enter.stop
+              @mousedown.prevent
+              @click="passwordVisible = !passwordVisible"
+            >
+              <Icon :name="passwordVisible ? 'eyeOff' : 'eye'" />
+            </button>
+          </span>
+        </div>
+        <label v-if="session.twoFactor" class="code-field">
+          <span class="code-label">{{ t.twoFactor }}</span>
           <input
             v-model="session.form.code"
+            class="code-input"
             inputmode="numeric"
             autocomplete="one-time-code"
             maxlength="6"
+            :aria-label="t.code"
+            placeholder="••••••"
             @input="session.form.code = session.form.code.replace(/\D/g, '')"
           />
-          <small>{{ t.twoFactor }}</small>
         </label>
         <label v-if="!session.savedVerification" class="remember-me">
           <input v-model="session.form.remember" type="checkbox" />
@@ -114,9 +114,6 @@ watch(
         <div v-if="session.twoFactor" class="login-actions">
           <button class="text-button" type="button" @click="showingCodeHelp = true">
             {{ t.codeHelp }}
-          </button>
-          <button class="text-button" type="button" @click="session.restartLogin">
-            {{ t.retryLogin }}
           </button>
         </div>
       </form>
@@ -143,84 +140,77 @@ watch(
 </template>
 
 <style>
-.login-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s1) var(--s2);
-  margin-top: var(--s1);
+.content > .signin {
+  width: 100%;
+  max-width: 400px;
+  margin: clamp(var(--s4), 8vh, 72px) auto var(--s4);
 }
-.login-heading {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
+.signin .login-panel {
+  position: relative;
+  padding: var(--s6) var(--s5) var(--s5);
+  border-radius: 28px;
+  text-align: center;
 }
-.login-heading .section-icon {
-  flex-shrink: 0;
+.login-back {
+  position: absolute;
+  top: var(--s3);
+  left: var(--s3);
+}
+.login-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--s4);
+  border-radius: 50%;
+  box-shadow: 0 12px 28px -14px #000c;
+}
+.login-title {
   margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
-@media (max-width: 600px) {
-  .content > .welcome {
-    margin-top: var(--s4);
-  }
-  .welcome .intro {
-    margin-bottom: var(--s4);
-  }
-  .welcome .intro h1 {
-    font-size: clamp(24px, 7vw, 32px);
-    letter-spacing: -0.6px;
-    margin: 0 0 var(--s2);
-  }
-  .welcome .intro p {
-    font-size: var(--sm);
-    line-height: 1.45;
-    margin: 0;
-  }
-  .welcome .login-panel {
-    padding: var(--s4);
-  }
-  .login-heading .section-icon {
-    width: 36px;
-    height: 36px;
-  }
-  .login-heading h2 {
-    font-size: var(--lg);
-  }
-  .login-panel > p {
-    margin: var(--s2) 0 0;
-    line-height: 1.45;
-  }
-  .login-panel form {
-    margin-top: var(--s4);
-  }
-  .login-panel form label {
-    margin-bottom: var(--s3);
-  }
+.login-text {
+  margin: var(--s2) auto 0;
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
 }
-.login-panel > p {
-  font-size: var(--sm);
+.signin form {
+  margin-top: var(--s5);
+  text-align: left;
 }
-.remember-me input {
-  width: 18px;
-  height: 18px;
-  min-height: 18px;
+.field-group {
+  border: 1px solid color-mix(in srgb, var(--line) 34%, transparent);
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+.signin .field-group input {
+  display: block;
+  width: 100%;
   margin: 0;
-  padding: 0;
-  accent-color: var(--accent);
+  min-height: 50px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+  padding: 0 var(--s4);
 }
-form .remember-me {
-  min-height: var(--control);
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
+.signin .field-group input:focus-visible {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+}
+.field-group > input {
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 26%, transparent) !important;
 }
 .password-field {
   position: relative;
   display: block;
-  margin-top: var(--s2);
 }
-.password-field input {
-  margin-top: 0;
+.signin .password-field input {
   padding-right: calc(var(--control) + var(--s2));
 }
 .password-toggle {
@@ -229,6 +219,52 @@ form .remember-me {
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted);
+}
+.code-field {
+  display: block;
+  margin-top: var(--s3);
+  text-align: center;
+}
+.code-label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: var(--s2);
+}
+.signin .code-input {
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 0.4em;
+  min-height: 54px;
+  border-radius: 14px;
+}
+.signin form .remember-me {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: var(--s2) 0 var(--s3);
+  font-size: 14px;
+  color: var(--muted);
+}
+.remember-me input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primary);
+}
+.signin .primary.wide {
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.login-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--s2);
 }
 .code-help {
   display: grid;
@@ -250,7 +286,7 @@ form .remember-me {
   margin-top: var(--s2);
 }
 .login-progress {
-  min-height: 220px;
+  min-height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
