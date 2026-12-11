@@ -6,6 +6,7 @@ import { routePaths, routeRedirects } from './routes.ts'
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
+    { name: 'home' , path: '/', component: App},
     ...Object.entries(routePaths).map(([name, path]) => ({ name, path, component: App })),
     ...Object.entries(routeRedirects).map(([path, target]) => ({
       path,
