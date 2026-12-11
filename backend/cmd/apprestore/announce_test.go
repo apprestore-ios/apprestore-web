@@ -142,7 +142,7 @@ func TestAnnounceHyperlinks(t *testing.T) {
 	mdnsUrl := "http://apprestore.local:" + httpPort
 	lanUrl := "http://192.0.2.114:" + httpPort
 	wantMdns := "  - " + formatConsoleLink(mdnsUrl, true) + "\n"
-	wantLan := "  - " + formatConsoleLink(lanUrl, true) + "     (en0)\n"
+	wantLan := "  - " + formatConsoleLink(lanUrl, true) + "      (en0)\n"
 	wantQrCaption := "Scan with your phone to open " + formatConsoleLink(mdnsUrl, true) + "\nIf it fails, try another address above.\n"
 	if !strings.Contains(output, wantMdns) {
 		t.Fatalf("missing OSC 8 link for mDNS:\n%s", output)
