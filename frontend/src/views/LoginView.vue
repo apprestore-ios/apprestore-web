@@ -160,7 +160,7 @@ watch(
   margin: 0;
 }
 @media (max-width: 600px) {
-  .shell > .welcome {
+  .content > .welcome {
     margin-top: var(--s4);
   }
   .welcome .intro {

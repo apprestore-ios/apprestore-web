@@ -55,7 +55,7 @@ for (const mobile of [false, true]) {
     await page.getByRole('searchbox', { name: 'Search apps' }).fill('Atlas')
     await expect(page.locator('tbody tr')).toHaveCount(1)
     await expect(page.locator('tbody')).toContainText('Atlas Maps')
-    await page.getByRole('link', { name: 'Downloads', exact: true }).click()
+    await page.getByRole('link', { name: 'Library', exact: true }).click()
     await expect(page.locator('tbody tr').first()).toBeVisible()
     expect(await page.locator('tbody tr').count()).toBeLessThanOrEqual(8)
     await expect(page.locator('.download-progress')).toHaveCount(0)
@@ -140,8 +140,8 @@ for (const width of [375, 1_280]) {
         await page.getByRole('button', { name: 'Русский', exact: true }).click()
       }
       for (const section of [
-        russian ? 'Доступно' : 'Available',
-        russian ? 'Загрузки' : 'Downloads',
+        russian ? 'Каталог' : 'Catalog',
+        russian ? 'Библиотека' : 'Library',
         russian ? 'Профиль' : 'Profile',
       ]) {
         await page.getByRole('link', { name: section, exact: true }).click()
@@ -184,7 +184,7 @@ for (const width of [375, 1_280]) {
         await page.getByRole('button', { name: 'Light theme', exact: true }).click()
         await page.getByRole('button', { name: 'Русский', exact: true }).click()
       }
-      const downloads = russian ? 'Загрузки' : 'Downloads',
+      const downloads = russian ? 'Библиотека' : 'Library',
         files = russian ? 'Файлы' : 'Files',
         shares = russian ? 'Раздачи' : 'Hosting',
         profile = russian ? 'Профиль' : 'Profile',
@@ -267,7 +267,7 @@ test('a new download opens its progress even when Hosting was selected', async (
   await expect(
     page.locator('.library-sections').getByRole('button', { name: /^Hosting/ }),
   ).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('link', { name: 'Available', exact: true }).click()
+  await page.getByRole('link', { name: 'Catalog', exact: true }).click()
   await page.getByRole('searchbox', { name: 'Search apps', exact: true }).fill('Wave')
   await page.getByRole('checkbox', { name: 'Wave', exact: true }).click()
   await page.getByRole('button', { name: 'Download', exact: true }).click()

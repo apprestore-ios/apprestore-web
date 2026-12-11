@@ -55,14 +55,14 @@ for (const width of [375, 1_280]) {
       await expect(page).toHaveURL('/login')
       await expect(page.getByLabel('Почта или телефон', { exact: false })).toBeVisible()
       expect(libraryReads).toBe(0)
-      await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+      await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
       await expect(page).toHaveURL('/downloads')
-      await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
       if (!empty) await expect(page.getByText('Example App', { exact: true })).toBeVisible()
       await expect.poll(() => libraryReads).toBeGreaterThan(0)
       await page.reload()
       await expect(page).toHaveURL('/downloads')
-      await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+      await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
       await page.goto('/')
       await expect(page).toHaveURL('/login')
     })
@@ -119,14 +119,14 @@ test('expired Apple session leaves the local library accessible', async ({ page 
   control.setState({ account: null, catalog: { status: 'failed', error: 'session_expired' } })
   await expect(page.getByRole('alert')).toHaveText('Apple не принимает сессию. Войдите снова.')
   await expect(page).toHaveURL('/downloads')
-  await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Войти', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Вход', exact: true })).toBeVisible()
 })
 
 for (const [path, title] of [
-  ['/available', 'Доступно'],
-  ['/downloads', 'Загрузки'],
+  ['/available', 'Каталог'],
+  ['/downloads', 'Библиотека'],
   ['/profile', 'Профиль'],
 ]) {
   test(`direct route and reload: ${path}`, async ({ page }) => {
@@ -157,13 +157,13 @@ test('route history preserves workspace state without reloading', async ({ page 
   await page.evaluate(() => {
     document.documentElement.dataset.navigationTest = 'preserved'
   })
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   await expect(page).toHaveURL('/downloads')
   await page.getByRole('link', { name: 'Профиль', exact: true }).click()
   await expect(page).toHaveURL('/profile')
   await page.goBack()
   await expect(page).toHaveURL('/downloads')
-  await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
   await page.goBack()
   await expect(page).toHaveURL('/available')
   await expect(page.getByRole('searchbox')).toHaveValue('Example')
@@ -204,7 +204,7 @@ for (const width of [320, 375, 390, 430, 600]) {
       for (const lang of ['ru', 'en']) {
         await expect(page.locator('html')).toHaveAttribute('lang', lang)
         await expect(menu.getByRole('link').first()).toContainText(
-          lang === 'ru' ? 'Доступно' : 'Available',
+          lang === 'ru' ? 'Каталог' : 'Catalog',
         )
         const fits = await menu.evaluate((nav) => {
           const box = nav.getBoundingClientRect()
@@ -310,7 +310,7 @@ test.describe('iPhone 11 Pro navigation', () => {
       for (const link of links)
         (link as HTMLElement).style.setProperty('font-size', '20px', 'important')
     })
-    for (const name of ['Настройки', 'Доступно']) {
+    for (const name of ['Настройки', 'Каталог']) {
       // Programmatic activation avoids Playwright scrolling the tab for the app.
       const link = menu.getByRole('link', { name, exact: true })
       await link.evaluate((node) => (node as HTMLElement).click())
@@ -376,11 +376,11 @@ for (const width of [375, 1_280]) {
     await page.goto('/downloads')
     await expect(page).toHaveURL('/downloads')
     const header = page.getByRole('banner')
-    await expect(header.getByRole('link', { name: 'Загрузки', exact: true })).toBeVisible()
+    await expect(header.getByRole('link', { name: 'Библиотека', exact: true })).toBeVisible()
     await expect(header.getByRole('link', { name: 'Войти', exact: true })).toBeVisible()
-    await expect(header.getByRole('link', { name: 'Доступно', exact: true })).toHaveCount(0)
+    await expect(header.getByRole('link', { name: 'Каталог', exact: true })).toHaveCount(0)
     await expect(header.getByRole('link', { name: 'Профиль', exact: true })).toHaveCount(0)
-    await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
     await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
     await page.getByRole('button', { name: 'Раздать', exact: true }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
@@ -389,11 +389,11 @@ for (const width of [375, 1_280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.reload()
     await expect(page).toHaveURL('/downloads')
-    await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
     await header.getByRole('link', { name: 'Войти', exact: true }).click()
     await expect(page).toHaveURL('/login')
     await expect(page.getByLabel('Почта или телефон', { exact: false })).toBeVisible()
-    await header.getByRole('link', { name: 'Загрузки', exact: true }).click()
+    await header.getByRole('link', { name: 'Библиотека', exact: true }).click()
     await expect(page).toHaveURL('/downloads')
   })
 }
@@ -412,7 +412,7 @@ test('local sign-out opens the library and keeps an active share', async ({ page
   await expect(page).toHaveURL('/downloads')
   await expect(page.getByRole('link', { name: 'Войти', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Профиль', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
   await expect(page.locator('.downloads-table')).toBeVisible()
   await page.getByRole('button', { name: /^Раздачи/ }).click()
   await expect(page.locator('.shares-section')).toBeVisible()

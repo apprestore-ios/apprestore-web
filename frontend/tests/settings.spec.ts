@@ -546,7 +546,7 @@ test('navigation can leave settings while their initial data is pending', async 
   await page.getByRole('link', { name: 'Настройки', exact: true }).click()
   await requested
   await expect(page.locator('.profile-details')).toBeVisible()
-  await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+  await page.getByRole('link', { name: 'Каталог', exact: true }).click()
   await expect(page.getByText('Example App', { exact: true })).toBeVisible()
   const response = page.waitForResponse('**/api/admin/device')
   release()

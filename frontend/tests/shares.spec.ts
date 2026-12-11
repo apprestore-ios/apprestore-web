@@ -28,7 +28,7 @@ for (const width of [375, 1_280]) {
     })
     await page.goto('/')
     await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
-    await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+    await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
     const selected = page
       .locator('.downloads-table')
       .getByRole('checkbox', { name: 'Example App', exact: true, includeHidden: true })
@@ -46,12 +46,12 @@ for (const width of [375, 1_280]) {
     ).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: 'Файлы', exact: true }).click()
     await expect(start).toBeDisabled()
-    await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+    await page.getByRole('link', { name: 'Каталог', exact: true }).click()
     await expect(page.getByRole('checkbox', { name: 'Example App', exact: true })).toHaveAttribute(
       'aria-checked',
       'true',
     )
-    await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+    await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
     await expect(selected).toHaveAttribute('aria-checked', 'false')
     await selected.click()
     await start.click()
@@ -93,7 +93,7 @@ test('install link opens in a new tab without displaying its raw URL', async ({ 
   })
   await fakeApi(page)
   await page.goto('/')
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
   await page.getByRole('button', { name: /^Раздать/ }).click()
   const dialog = page.getByRole('dialog', { name: 'Приложения готовы к установке' })

@@ -77,6 +77,16 @@ const sections = computed(() => {
     },
   ].filter((section) => section.shown)
 })
+const menuOpen = ref(false)
+const currentLabel = computed(
+  () => sections.value.find((section) => section.name === route.name)?.label ?? '',
+)
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
 const workspace = computed(() =>
   session.current?.mode.service
     ? route.name === 'catalog'
@@ -142,52 +152,80 @@ onScopeDispose(
 </script>
 
 <template>
-  <div class="shell">
-    <aside class="sidebar" :aria-label="t.sections">
+  <div class="shell" :class="{ 'menu-open': menuOpen }" @keydown.esc="menuOpen = false">
+    <div class="mobilebar">
+      <button
+        class="icon-button menu-button"
+        type="button"
+        :aria-label="t.menu"
+        :aria-expanded="menuOpen"
+        aria-controls="sidebar"
+        @click="menuOpen = !menuOpen"
+      >
+        <Icon name="menu" />
+      </button>
       <RouterLink
-        class="brand-mark-link"
+        class="brand"
         :to="{ name: !session.authenticated && libraryAvailable ? 'library' : 'catalog' }"
         :aria-label="productDisplayName"
-        :title="productDisplayName"
       >
-        <img class="brand-mark" src="/logo.svg" alt="" width="38" height="38" />
+        <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
+        {{ productDisplayName }}
       </RouterLink>
-      <div class="sidebar-rule"></div>
-      <nav v-if="hasSections" class="side-nav" :aria-label="t.sections">
+      <span v-if="currentLabel" class="current">{{ currentLabel }}</span>
+    </div>
+    <div class="scrim" aria-hidden="true" @click="menuOpen = false"></div>
+    <aside id="sidebar" class="sidebar">
+      <RouterLink
+        class="brand"
+        :to="{ name: !session.authenticated && libraryAvailable ? 'library' : 'catalog' }"
+        :aria-label="productDisplayName"
+      >
+        <img class="brand-mark" src="/logo.svg" alt="" width="36" height="36" />
+        {{ productDisplayName }}
+      </RouterLink>
+      <nav v-if="hasSections" class="tabs" data-scrollbar :aria-label="t.sections">
         <RouterLink
           v-for="section in sections"
           :key="section.name"
           :class="{ chosen: route.name === section.name }"
           :to="{ name: section.name }"
-          :aria-label="section.label"
-          :title="section.label"
           @pointerenter="section.load && warm(section.load)"
           @focus="section.load && warm(section.load)"
         >
-          <Icon :name="section.icon" :size="21" />
-          <span class="side-nav-label">{{ section.label }}</span>
+          <Icon :name="section.icon" :size="20" />
+          <span>{{ section.label }}</span>
         </RouterLink>
       </nav>
-      <div class="sidebar-spacer"></div>
-      <div class="side-preferences">
-        <button class="side-action" :aria-label="languages[nextLanguage].name" :title="languages[nextLanguage].name" @click="session.toggleLanguage">
-          <span class="language-mark">{{ language.toUpperCase() }}</span>
+      <div v-else class="tabs"></div>
+      <div class="preferences">
+        <button
+          class="text-button"
+          :aria-label="languages[nextLanguage].name"
+          @click="session.toggleLanguage"
+        >
+          {{ language.toUpperCase() }}
         </button>
-        <button class="side-action" :aria-label="theme === 'dark' ? t.light : t.dark" :title="theme === 'dark' ? t.light : t.dark" @click="session.toggleTheme">
+        <button
+          class="icon-button"
+          :aria-label="theme === 'dark' ? t.light : t.dark"
+          @click="session.toggleTheme"
+        >
           <Icon :name="theme === 'dark' ? 'sun' : 'moon'" />
         </button>
-        <button v-if="session.signedIn" class="side-action danger" :aria-label="t.logout" :title="t.logout" :disabled="session.busy" @click="requestLogout">
+        <button
+          v-if="session.signedIn"
+          class="icon-button danger"
+          :aria-label="t.logout"
+          :title="t.logout"
+          :disabled="session.busy"
+          @click="requestLogout"
+        >
           <Icon name="logout" />
         </button>
       </div>
-      <div class="sidebar-glow"></div>
     </aside>
-
-    <main class="main-shell">
-      <div class="mobile-brand">
-        <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
-        <span>{{ productDisplayName }}</span>
-      </div>
+    <div class="content">
       <div v-if="systemNotice" class="notice" role="alert">
         {{
           session.connectionError
@@ -216,18 +254,31 @@ onScopeDispose(
           }"
           @changed="session.deviceChanged"
         />
-        <DebugView v-else-if="session.current.mode.debug && route.name === 'debug'" :state="session.current" :system-notice="systemNotice" />
+        <DebugView
+          v-else-if="session.current.mode.debug && route.name === 'debug'"
+          :state="session.current"
+          :system-notice="systemNotice"
+        />
         <StoreAdminView v-else-if="session.current.mode.storeAdmin && route.name === 'storeAdmin'" />
         <LoginView
-          v-else-if="!session.authenticated && !(libraryAvailable && (route.name === 'library' || route.name === 'catalog'))"
+          v-else-if="
+            !session.authenticated &&
+            !(libraryAvailable && (route.name === 'library' || route.name === 'catalog'))
+          "
           :session="session"
         />
+        <!-- Lists keep their search, page and transfers while another tab is open. -->
         <KeepAlive
           v-else-if="route.name !== 'login' && route.name !== 'debug'"
           :key="session.current.account?.id ?? (session.current.mode.service ? 'service' : 'local')"
           exclude="ProfileView"
         >
-          <ProfileView v-if="workspace === 'profile'" :state="session.current" :logging-out="session.busy" @logout="requestLogout" />
+          <ProfileView
+            v-if="workspace === 'profile'"
+            :state="session.current"
+            :logging-out="session.busy"
+            @logout="requestLogout"
+          />
           <LibraryView
             v-else-if="workspace === 'library'"
             v-model:section="librarySection"
@@ -248,19 +299,27 @@ onScopeDispose(
           />
         </KeepAlive>
         <template #fallback>
-          <div class="workspace" aria-busy="true"><div class="panel skeleton form-skeleton"></div></div>
+          <main class="workspace" aria-busy="true">
+            <div class="panel skeleton form-skeleton"></div>
+          </main>
         </template>
       </Suspense>
       <footer class="app-footer">
         <span>
           {{ productDisplayName }} v{{ version }}
-          <span v-if="commit" class="commit"><a :href="commitUrl" target="_blank" rel="noopener noreferrer">{{ commit }}</a></span>
+          <span v-if="commit" class="commit">
+            <a :href="commitUrl" target="_blank" rel="noopener noreferrer">{{ commit }}</a>
+          </span>
         </span>
         <span aria-hidden="true">·</span>
         <a :href="repositoryUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
       </footer>
-    </main>
-    <MessageDialog v-if="session.actionError && !confirmingLogout" :code="session.actionError" @close="session.actionError = ''" />
+    </div>
+    <MessageDialog
+      v-if="session.actionError && !confirmingLogout"
+      :code="session.actionError"
+      @close="session.actionError = ''"
+    />
     <ConfirmDialog
       v-if="confirmingLogout"
       :title="t.confirmLogout"
@@ -274,98 +333,3 @@ onScopeDispose(
     </ConfirmDialog>
   </div>
 </template>
-
-<style>
-.shell {
-  width: 100%;
-  min-height: 100vh;
-  max-width: none;
-  margin: 0;
-  padding: 18px 22px 18px 18px;
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
-}
-.sidebar {
-  position: sticky;
-  top: 18px;
-  height: calc(100vh - 36px);
-  min-height: 430px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 9px;
-  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
-  border-radius: 25px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  box-shadow: 0 18px 55px #00000020, inset 0 1px 0 #ffffff20;
-  backdrop-filter: blur(24px) saturate(145%);
-  -webkit-backdrop-filter: blur(24px) saturate(145%);
-  overflow: visible;
-  z-index: 20;
-}
-.brand-mark-link {
-  width: 48px;
-  height: 48px;
-  min-height: 48px;
-  padding: 5px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #8b5cf6, #2563eb 55%, #06b6d4);
-  box-shadow: 0 7px 22px #6847dc55;
-}
-.brand-mark { width: 100%; height: 100%; object-fit: contain; }
-.sidebar-rule { width: 34px; height: 1px; background: var(--subtle-line); }
-.side-nav { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.side-nav a, .side-action {
-  width: 48px;
-  min-width: 48px;
-  height: 48px;
-  min-height: 48px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  color: var(--muted);
-  background: transparent;
-  border: 1px solid transparent;
-  text-decoration: none;
-  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
-  position: relative;
-}
-.side-nav a:hover, .side-action:hover { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); color: var(--text); transform: translateY(-1px); }
-.side-nav a.chosen {
-  color: white;
-  background: linear-gradient(145deg, #8b5cf6, #536dfe 60%, #278bd8);
-  box-shadow: 0 8px 24px #6651dc55, inset 0 1px 0 #ffffff55;
-}
-.side-nav a.chosen::before { content: ''; position: absolute; left: -10px; width: 3px; height: 22px; border-radius: 5px; background: #8b7bff; }
-.side-nav-label { position: absolute; left: 58px; top: 50%; transform: translateY(-50%) translateX(-4px); opacity: 0; pointer-events: none; white-space: nowrap; padding: 7px 10px; border-radius: 9px; color: var(--text); background: var(--surface); border: 1px solid var(--subtle-line); box-shadow: var(--shadow); font-size: 12px; transition: .15s ease; z-index: 30; }
-.side-nav a:hover .side-nav-label, .side-nav a:focus-visible .side-nav-label { opacity: 1; transform: translateY(-50%) translateX(0); }
-.sidebar-spacer { flex: 1; }
-.side-preferences { display: flex; flex-direction: column; align-items: center; gap: 7px; }
-.side-action.danger { color: var(--danger); }
-.language-mark { font-size: 11px; font-weight: 800; letter-spacing: .5px; }
-.sidebar-glow { position: absolute; inset: auto -1px 8% -1px; height: 100px; border-radius: 50%; background: #7455ff18; filter: blur(24px); pointer-events: none; z-index: -1; }
-.main-shell { min-width: 0; width: 100%; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; min-height: calc(100vh - 36px); }
-.mobile-brand { display: none; align-items: center; gap: 10px; padding: 5px 0 18px; font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
-.app-footer { margin-top: auto; padding: 26px 4px 5px; }
-@media (max-width: 700px) {
-  .shell { grid-template-columns: 58px minmax(0, 1fr); gap: 11px; padding: 10px 10px 10px 8px; }
-  .sidebar { top: 10px; height: calc(100dvh - 20px); min-height: 350px; padding: 10px 4px; gap: 10px; border-radius: 19px; }
-  .brand-mark-link, .side-nav a, .side-action { width: 42px; min-width: 42px; height: 42px; min-height: 42px; border-radius: 14px; }
-  .brand-mark-link { padding: 4px; }
-  .side-nav { gap: 6px; }
-  .main-shell { min-height: calc(100dvh - 20px); }
-  .mobile-brand { display: flex; }
-  .mobile-brand .brand-mark { width: 30px; height: 30px; }
-  .side-nav-label { left: 49px; }
-}
-@media (max-width: 380px) {
-  .shell { grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding-left: 6px; padding-right: 7px; }
-  .sidebar { padding-left: 3px; padding-right: 3px; }
-  .brand-mark-link, .side-nav a, .side-action { width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
-}
-</style>

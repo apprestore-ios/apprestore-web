@@ -21,7 +21,7 @@ export const ru = {
   mineOnly: 'Только мои',
   downloadsEmpty: 'Скачанные приложения появятся здесь.',
   confirmDelete: 'Удалить выбранные приложения?',
-  confirmDeleteAll: 'Удалить всё в разделе «Загрузки»?',
+  confirmDeleteAll: 'Удалить всё в разделе «Библиотека»?',
   stopSharesAndDelete: 'Остановить раздачи и удалить',
   deleteText:
     'Файлы будут удалены с этого сервера. Приложения, уже установленные на iPhone/iPad, затронуты не будут.',
@@ -206,7 +206,7 @@ export const ru = {
 }
 
 export const en: typeof ru = {
-  librarySections: 'Downloads section',
+  librarySections: 'Library section',
   libraryFiles: 'Files',
   itemCount: (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`,
   readyToHost: 'Ready to host',
@@ -227,7 +227,7 @@ export const en: typeof ru = {
   mineOnly: 'Only mine',
   downloadsEmpty: 'Downloaded apps will appear here.',
   confirmDelete: 'Delete selected apps?',
-  confirmDeleteAll: 'Delete everything in Downloads?',
+  confirmDeleteAll: 'Delete everything in Library?',
   stopSharesAndDelete: 'Stop hosting and delete',
   deleteText:
     'Files will be deleted from this server. Apps already installed on your iPhone/iPad will not be affected.',

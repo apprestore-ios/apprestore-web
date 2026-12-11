@@ -47,7 +47,7 @@ test('library updates download progress and cancels the transfer', async ({ page
     await route.fulfill({ status: 202 })
   })
   await page.goto('/')
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   const progress = page.getByRole('progressbar', { name: 'Downloading App' })
   await expect(progress).toHaveAttribute('aria-valuenow', '20')
   await expect(page.getByText('16 Мбит/с', { exact: true })).toBeVisible()
@@ -67,7 +67,7 @@ test('selection actions stay gray and disabled until apps are selected', async (
   await expect(download).toBeDisabled()
   await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
   await expect(download).toBeEnabled()
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   const remove = page.getByRole('button', { name: 'Удалить', exact: true }),
     share = page.getByRole('button', { name: /^Раздать/ })
   await expect(remove).toBeDisabled()
@@ -85,7 +85,7 @@ test.describe('touch selection', () => {
   test('library checkbox remains visible after a tap', async ({ page }) => {
     await fakeApi(page)
     await page.goto('/')
-    await page.getByRole('link', { name: 'Загрузки', exact: true }).tap()
+    await page.getByRole('link', { name: 'Библиотека', exact: true }).tap()
     const checkbox = page.getByRole('checkbox', { name: 'Example App', exact: true })
     for (const theme of ['dark', 'light']) {
       await page.locator('html').evaluate((el, value) => {
@@ -135,7 +135,7 @@ test('sharing waits for selected unfinished apps, including other pages', async 
     })
   })
   await page.goto('/')
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   const share = page.getByRole('button', { name: /^Раздать/ })
   await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
   await expect(share).toBeEnabled()
@@ -183,7 +183,7 @@ test('share becomes available when the selected transfer finishes', async ({ pag
     }),
   )
   await page.goto('/')
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
   const share = page.getByRole('button', { name: /^Раздать/ })
   await expect(share).toBeDisabled()
@@ -341,7 +341,7 @@ test('IPA drag and drop preserves successful files and reports each rejected fil
     )
   })
   await page.goto('/downloads')
-  const section = page.getByRole('region', { name: 'Загрузки', exact: true })
+  const section = page.getByRole('region', { name: 'Библиотека', exact: true })
   const transfer = await page.evaluateHandle(() => {
     const data = new DataTransfer()
     for (const name of ['valid.ipa', 'notes.txt', 'broken.ipa', 'another.IPA']) {

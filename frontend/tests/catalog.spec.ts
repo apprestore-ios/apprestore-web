@@ -48,7 +48,7 @@ test('catalog contacts Apple only when refresh is clicked', async ({ page }) => 
     page.getByText('Обновите список, чтобы получить приложения аккаунта.', { exact: true }),
   ).toBeVisible()
   await page.getByRole('link', { name: 'Профиль', exact: true }).click()
-  await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+  await page.getByRole('link', { name: 'Каталог', exact: true }).click()
   await expect(
     page.getByText('Обновите список, чтобы получить приложения аккаунта.', { exact: true }),
   ).toBeVisible()
@@ -76,8 +76,8 @@ for (const accepted of [true, false]) {
       .getByRole('button', { name: 'Скачать', exact: true })
       .click()
     if (accepted) {
-      await expect(page.getByRole('region', { name: 'Загрузки', exact: true })).toBeVisible()
-      await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+      await expect(page.getByRole('region', { name: 'Библиотека', exact: true })).toBeVisible()
+      await page.getByRole('link', { name: 'Каталог', exact: true }).click()
     } else {
       await expect(page.getByRole('alert')).toBeVisible()
       await page
@@ -162,9 +162,9 @@ test('queue response clears the catalog selection after navigating away', async 
     await route.fulfill({ status: 202 })
   })
   await page.goto('/')
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
-  await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+  await page.getByRole('link', { name: 'Каталог', exact: true }).click()
   await page.getByRole('checkbox', { name: 'Example App', exact: true }).click()
   await page.getByRole('button', { name: /^Скачать/ }).click()
   await page
@@ -173,13 +173,13 @@ test('queue response clears the catalog selection after navigating away', async 
     .click()
   await expect.poll(() => Boolean(accept)).toBe(true)
   await page
-    .getByRole('link', { name: 'Загрузки', exact: true })
+    .getByRole('link', { name: 'Библиотека', exact: true })
     .evaluate((el: HTMLAnchorElement) => el.click())
   accept!()
   const localCheckbox = page.getByRole('checkbox', { name: 'Example App', exact: true })
   await expect(localCheckbox).toBeEnabled()
   await expect(localCheckbox).toHaveAttribute('aria-checked', 'true')
-  await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+  await page.getByRole('link', { name: 'Каталог', exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Example App', exact: true })).toHaveAttribute(
     'aria-checked',
     'false',
@@ -329,9 +329,9 @@ test('clearing available apps cache empties rows and selection without changing 
   await expect.poll(() => deletes).toEqual(['/api/catalog'])
   await expect(page.getByRole('checkbox', { name: 'Example App', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Скачать', exact: true })).toBeDisabled()
-  await page.getByRole('link', { name: 'Загрузки', exact: true }).click()
+  await page.getByRole('link', { name: 'Библиотека', exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Example App', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Доступно', exact: true }).click()
+  await page.getByRole('link', { name: 'Каталог', exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Example App', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Ещё', exact: true }).click()
   await expect(

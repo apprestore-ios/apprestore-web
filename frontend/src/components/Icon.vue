@@ -6,6 +6,7 @@ const paths: Record<string, string> = {
   debug:
     'M8 9h8v8a4 4 0 0 1-8 0V9Zm2-4h4l2 4M8 9l2-4M3 13h5m8 0h5M4 6l4 4m8 0 4-4M4 20l4-3m8 0 4 3M12 9v12',
   settings: 'M4 7h16M4 17h16M9 4v6M15 14v6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
   minus: 'M5 12h14',
   plus: 'M5 12h14M12 5v14',
   up: 'm6 15 6-6 6 6',
