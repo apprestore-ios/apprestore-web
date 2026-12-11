@@ -8,8 +8,7 @@ import {
   writeCatalogSection,
   type CatalogSection,
 } from '../composables/catalogSectionStorage.ts'
-import { theme } from '../composables/usePreferences.ts'
-import { language, languages, nextLanguage, t } from '../i18n/index.ts'
+import { language, t } from '../i18n/index.ts'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import Icon from '../components/Icon.vue'
 import MessageDialog from '../components/MessageDialog.vue'
@@ -27,6 +26,8 @@ const SettingsView = defineAsyncComponent(loadSettings)
 const DebugView = defineAsyncComponent(loadDebug)
 const ProfileView = defineAsyncComponent(loadProfile)
 const StoreAdminView = defineAsyncComponent(loadStoreAdmin)
+const supportUrl = 'https://t.me/Conor0888'
+const channelUrl = 'https://t.me/apprestore_ios'
 const route = useRoute()
 const router = useRouter()
 const session = useSession()
@@ -44,7 +45,6 @@ const hasSections = computed(
 const sections = computed(() => {
   const personal = session.authenticated && !session.current?.mode.service
   return [
-    { name: 'login', icon: 'lock', label: t.value.signIn, shown: !session.authenticated },
     { name: 'catalog', icon: 'app', label: t.value.available, shown: libraryAvailable.value },
     { name: 'library', icon: 'download', label: t.value.downloads, shown: libraryAvailable.value },
     {
@@ -81,11 +81,22 @@ const menuOpen = ref(false)
 const currentLabel = computed(
   () => sections.value.find((section) => section.name === route.name)?.label ?? '',
 )
+// The interface is Russian only.
+watch(
+  language,
+  (value) => {
+    if (value !== 'ru') language.value = 'ru'
+  },
+  { immediate: true, flush: 'sync' },
+)
+const canGoBack = ref(false)
 watch(
   () => route.fullPath,
   () => {
     menuOpen.value = false
+    canGoBack.value = Boolean(window.history.state?.back) && route.name !== 'login'
   },
+  { immediate: true },
 )
 const workspace = computed(() =>
   session.current?.mode.service
@@ -169,7 +180,7 @@ onScopeDispose(
         :to="{ name: !session.authenticated && libraryAvailable ? 'library' : 'catalog' }"
         :aria-label="productDisplayName"
       >
-        <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
+        <img class="brand-mark" src="/logo.svg" alt="" width="32" height="32" />
         {{ productDisplayName }}
       </RouterLink>
       <span v-if="currentLabel" class="current">{{ currentLabel }}</span>
@@ -181,7 +192,7 @@ onScopeDispose(
         :to="{ name: !session.authenticated && libraryAvailable ? 'library' : 'catalog' }"
         :aria-label="productDisplayName"
       >
-        <img class="brand-mark" src="/logo.svg" alt="" width="36" height="36" />
+        <img class="brand-mark" src="/logo.svg" alt="" width="40" height="40" />
         {{ productDisplayName }}
       </RouterLink>
       <nav v-if="hasSections" class="tabs" data-scrollbar :aria-label="t.sections">
@@ -193,39 +204,37 @@ onScopeDispose(
           @pointerenter="section.load && warm(section.load)"
           @focus="section.load && warm(section.load)"
         >
-          <Icon :name="section.icon" :size="20" />
+          <Icon :name="section.icon" :size="24" />
           <span>{{ section.label }}</span>
         </RouterLink>
       </nav>
       <div v-else class="tabs"></div>
-      <div class="preferences">
-        <button
-          class="text-button"
-          :aria-label="languages[nextLanguage].name"
-          @click="session.toggleLanguage"
-        >
-          {{ language.toUpperCase() }}
-        </button>
-        <button
-          class="icon-button"
-          :aria-label="theme === 'dark' ? t.light : t.dark"
-          @click="session.toggleTheme"
-        >
-          <Icon :name="theme === 'dark' ? 'sun' : 'moon'" />
-        </button>
+      <div class="sidebar-links">
+        <a class="side-link" :href="supportUrl" target="_blank" rel="noopener noreferrer">
+          <Icon name="support" :size="24" />
+          <span>{{ t.support }}</span>
+        </a>
+        <a class="side-link" :href="channelUrl" target="_blank" rel="noopener noreferrer">
+          <Icon name="telegram" :size="24" />
+          <span>{{ t.channel }}</span>
+        </a>
         <button
           v-if="session.signedIn"
-          class="icon-button danger"
-          :aria-label="t.logout"
-          :title="t.logout"
+          class="side-link danger-link"
+          type="button"
           :disabled="session.busy"
           @click="requestLogout"
         >
-          <Icon name="logout" />
+          <Icon name="logout" :size="24" />
+          <span>{{ t.logout }}</span>
         </button>
       </div>
     </aside>
     <div class="content">
+      <button v-if="canGoBack" class="back-link" type="button" @click="router.back()">
+        <Icon name="back" :size="20" />
+        {{ t.back }}
+      </button>
       <div v-if="systemNotice" class="notice" role="alert">
         {{
           session.connectionError
