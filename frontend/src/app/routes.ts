@@ -1,5 +1,4 @@
 export const routePaths = {
-  home: '/',
   login: '/login',
   catalog: '/available',
   library: '/downloads',
