@@ -1,5 +1,8 @@
 // Shared by the shell, tables, dialogs and several screens.
 export const ru = {
+  back: 'Назад',
+  support: 'Поддержка',
+  channel: 'Канал в Telegram',
   searchPlaceholder: 'Поиск',
   activeShares: 'Раздачи',
   gotIt: 'Понятно',
@@ -60,6 +63,9 @@ export const ru = {
 }
 
 export const en: typeof ru = {
+  back: 'Back',
+  support: 'Support',
+  channel: 'Telegram channel',
   searchPlaceholder: 'Search',
   activeShares: 'Hosting',
   gotIt: 'Got it',
