@@ -14,6 +14,7 @@ export function installAuthNavigation(router: Router, access: () => NavigationAc
   let destination: 'catalog' | 'library' | 'profile' = 'catalog'
 
   function redirect(name: RouteRecordName | null | undefined) {
+    if (name === 'home') return
     const user = access()
     if (!user) return
     const { signedIn, service, debug, admin, storeAdmin } = user

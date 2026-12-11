@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onScopeDispose, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { productDisplayName, productVersion, repositoryUrl } from '../api/types.ts'
+import { productDisplayName } from '../api/types.ts'
 import { useSession } from '../composables/useSession.ts'
 import {
   readCatalogSection,
@@ -15,13 +15,11 @@ import MessageDialog from '../components/MessageDialog.vue'
 import CatalogView from '../views/CatalogView.vue'
 import LibraryView from '../views/LibraryView.vue'
 import LoginView from '../views/LoginView.vue'
-import { loadSettings, loadDebug, loadProfile, loadStoreAdmin, warm } from '../views/lazy.ts'
+import HomeView from '../views/HomeView.vue'
+import { loadSettings, loadDebug, loadProfile, loadStoreAdmin } from '../views/lazy.ts'
 import { installAuthNavigation } from './authNavigation.ts'
 
-const version = import.meta.env.VITE_APP_VERSION || productVersion
-// The release build bakes in its commit; "-x" marks uncommitted changes.
-const commit: string = import.meta.env.VITE_APP_COMMIT || ''
-const commitUrl = `${repositoryUrl}/commit/${commit.replace(/-x$/, '')}`
+const year = new Date().getFullYear()
 const SettingsView = defineAsyncComponent(loadSettings)
 const DebugView = defineAsyncComponent(loadDebug)
 const ProfileView = defineAsyncComponent(loadProfile)
@@ -34,13 +32,6 @@ const session = useSession()
 const systemNotice = computed(() => !!session.error || session.connectionError)
 const libraryAvailable = computed(
   () => session.current !== null && (!session.current.mode.public || session.authenticated),
-)
-const hasSections = computed(
-  () =>
-    libraryAvailable.value ||
-    session.current?.mode.debug ||
-    session.current?.mode.admin ||
-    session.current?.mode.storeAdmin,
 )
 const sections = computed(() => {
   const personal = session.authenticated && !session.current?.mode.service
@@ -77,10 +68,24 @@ const sections = computed(() => {
     },
   ].filter((section) => section.shown)
 })
-const menuOpen = ref(false)
-const currentLabel = computed(
-  () => sections.value.find((section) => section.name === route.name)?.label ?? '',
+const homeTarget = computed(() =>
+  session.authenticated || libraryAvailable.value ? 'catalog' : 'login',
 )
+const personal = computed(() => session.authenticated && !session.current?.mode.service)
+const tabs = computed(() => [
+  { name: 'home', icon: 'home', label: 'Главная' },
+  { name: 'catalog', icon: 'app', label: 'Каталог' },
+  { name: 'library', icon: 'download', label: 'Загрузки' },
+  {
+    name: personal.value ? 'profile' : 'login',
+    icon: 'profile',
+    label: 'Аккаунт',
+  },
+])
+const tools = computed(() =>
+  sections.value.filter((section) => ['debug', 'settings', 'storeAdmin'].includes(section.name)),
+)
+const menuOpen = ref(false)
 // The interface is Russian only.
 watch(
   language,
@@ -94,7 +99,8 @@ watch(
   () => route.fullPath,
   () => {
     menuOpen.value = false
-    canGoBack.value = Boolean(window.history.state?.back) && route.name !== 'login'
+    canGoBack.value =
+      Boolean(window.history.state?.back) && route.name !== 'login' && route.name !== 'home'
   },
   { immediate: true },
 )
@@ -163,73 +169,64 @@ onScopeDispose(
 </script>
 
 <template>
-  <div class="shell" :class="{ 'menu-open': menuOpen }" @keydown.esc="menuOpen = false">
-    <div class="mobilebar">
+  <div class="shell app-shell" :class="{ 'menu-open': menuOpen }" @keydown.esc="menuOpen = false">
+    <header class="topbar">
+      <RouterLink class="brand" :to="{ name: 'home' }" :aria-label="productDisplayName">
+        <img class="brand-mark" src="/logo.svg" alt="" width="34" height="34" />
+        <span>AppRestore <small>Utility</small></span>
+      </RouterLink>
       <button
-        class="icon-button menu-button"
+        class="icon-button topbar-menu"
         type="button"
         :aria-label="t.menu"
         :aria-expanded="menuOpen"
-        aria-controls="sidebar"
+        aria-controls="app-menu"
         @click="menuOpen = !menuOpen"
       >
-        <Icon name="menu" />
+        <Icon :name="menuOpen ? 'close' : 'more'" :size="24" />
       </button>
-      <RouterLink
-        class="brand"
-        :to="{ name: !session.authenticated && libraryAvailable ? 'library' : 'catalog' }"
-        :aria-label="productDisplayName"
-      >
-        <img class="brand-mark" src="/logo.svg" alt="" width="32" height="32" />
-        {{ productDisplayName }}
-      </RouterLink>
-      <span v-if="currentLabel" class="current">{{ currentLabel }}</span>
-    </div>
+    </header>
     <div class="scrim" aria-hidden="true" @click="menuOpen = false"></div>
-    <aside id="sidebar" class="sidebar">
+    <nav id="app-menu" class="menu-sheet" :aria-label="t.menu">
       <RouterLink
-        class="brand"
-        :to="{ name: !session.authenticated && libraryAvailable ? 'library' : 'catalog' }"
-        :aria-label="productDisplayName"
+        v-for="section in tools"
+        :key="section.name"
+        class="side-link"
+        :to="{ name: section.name }"
       >
-        <img class="brand-mark" src="/logo.svg" alt="" width="40" height="40" />
-        {{ productDisplayName }}
+        <Icon :name="section.icon" :size="24" />
+        <span>{{ section.label }}</span>
       </RouterLink>
-      <nav v-if="hasSections" class="tabs" data-scrollbar :aria-label="t.sections">
-        <RouterLink
-          v-for="section in sections"
-          :key="section.name"
-          :class="{ chosen: route.name === section.name }"
-          :to="{ name: section.name }"
-          @pointerenter="section.load && warm(section.load)"
-          @focus="section.load && warm(section.load)"
-        >
-          <Icon :name="section.icon" :size="24" />
-          <span>{{ section.label }}</span>
-        </RouterLink>
-      </nav>
-      <div v-else class="tabs"></div>
-      <div class="sidebar-links">
-        <a class="side-link" :href="supportUrl" target="_blank" rel="noopener noreferrer">
-          <Icon name="support" :size="24" />
-          <span>{{ t.support }}</span>
-        </a>
-        <a class="side-link" :href="channelUrl" target="_blank" rel="noopener noreferrer">
-          <Icon name="telegram" :size="24" />
-          <span>{{ t.channel }}</span>
-        </a>
-        <button
-          v-if="session.signedIn"
-          class="side-link danger-link"
-          type="button"
-          :disabled="session.busy"
-          @click="requestLogout"
-        >
-          <Icon name="logout" :size="24" />
-          <span>{{ t.logout }}</span>
-        </button>
-      </div>
-    </aside>
+      <a class="side-link" :href="supportUrl" target="_blank" rel="noopener noreferrer">
+        <Icon name="support" :size="24" />
+        <span>{{ t.support }}</span>
+      </a>
+      <a class="side-link" :href="channelUrl" target="_blank" rel="noopener noreferrer">
+        <Icon name="telegram" :size="24" />
+        <span>{{ t.channel }}</span>
+      </a>
+      <button
+        v-if="session.signedIn"
+        class="side-link danger-link"
+        type="button"
+        :disabled="session.busy"
+        @click="requestLogout"
+      >
+        <Icon name="logout" :size="24" />
+        <span>{{ t.logout }}</span>
+      </button>
+    </nav>
+    <nav class="tabbar" :aria-label="t.sections">
+      <RouterLink
+        v-for="tab in tabs"
+        :key="tab.label"
+        :class="{ chosen: route.name === tab.name }"
+        :to="{ name: tab.name }"
+      >
+        <Icon :name="tab.icon" :size="26" />
+        <span>{{ tab.label }}</span>
+      </RouterLink>
+    </nav>
     <div class="content">
       <button v-if="canGoBack" class="back-link" type="button" @click="router.back()">
         <Icon name="back" :size="20" />
@@ -244,7 +241,8 @@ onScopeDispose(
             : session.error
         }}
       </div>
-      <div v-if="!session.current && !systemNotice" class="welcome">
+      <HomeView v-if="route.name === 'home'" :target="homeTarget" />
+      <div v-else-if="!session.current && !systemNotice" class="welcome">
         <div class="skeleton hero-skeleton"></div>
         <div class="panel skeleton form-skeleton"></div>
       </div>
@@ -313,16 +311,7 @@ onScopeDispose(
           </main>
         </template>
       </Suspense>
-      <footer class="app-footer">
-        <span>
-          {{ productDisplayName }} v{{ version }}
-          <span v-if="commit" class="commit">
-            <a :href="commitUrl" target="_blank" rel="noopener noreferrer">{{ commit }}</a>
-          </span>
-        </span>
-        <span aria-hidden="true">·</span>
-        <a :href="repositoryUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </footer>
+      <footer class="app-footer">© {{ year }} AppRestore Utility</footer>
     </div>
     <MessageDialog
       v-if="session.actionError && !confirmingLogout"
