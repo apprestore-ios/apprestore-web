@@ -1480,3 +1480,20 @@ button.back-link:not(:disabled):hover {
   background: #ffffff14;
   color: var(--text);
 }
+
+/* Дизайн основного каталога */
+:root[data-theme='dark'] { --bg: #0d1018; --surface: #171d2b; --muted: #9aa5bd; --subtle-line: #2a3246; --accent: #7fa9ff; --primary: #3862e3; --soft: #212a40; --navigation-bg: #111624; --selected: #22335c; --glass: #171d2bcc; --glass-strong: #171d2bf2; --glass-edge: #ffffff1f; --blob-a: transparent; }
+.menu-sheet .side-link { min-height: 64px; border: 1px solid #ffffff1f; border-radius: 22px; background: #ffffff0a; }
+.menu-sheet .side-link svg { box-sizing: content-box; padding: 8px; border-radius: 12px; background: #243252; }
+.ny-garland { display: flex; justify-content: space-around; height: 26px; margin: 0 16px; }
+.ny-garland i { width: 14px; height: 14px; margin-top: 9px; border-radius: 50%; background: var(--c, #3f7a4d); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, #3f7a4d) 30%, transparent); animation: ny-blink 2.4s ease-in-out infinite alternate; }
+.ny-garland i:nth-child(5n + 2) { --c: #6ea4f5; animation-delay: 0.4s; }
+.ny-garland i:nth-child(5n + 3) { --c: #63498a; }
+.ny-garland i:nth-child(5n + 4) { --c: #8a3038; animation-delay: 0.8s; }
+.ny-garland i:nth-child(5n) { --c: #f3c14b; animation-delay: 1.2s; }
+@keyframes ny-blink { to { opacity: 0.55; } }
+.ny-hat { position: absolute; top: 16px; left: 14px; width: 46px; height: 30px; background: #d92d35; clip-path: polygon(0 100%, 45% 0, 100% 45%, 78% 65%, 72% 100%); transform: rotate(-8deg); }
+.ny-hat + * { margin-top: 0; }
+.ny-snow { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.6; background-image: radial-gradient(3px 3px at 20px 30px, #fff 98%, transparent), radial-gradient(2px 2px at 140px 90px, #fff 98%, transparent), radial-gradient(4px 4px at 90px 180px, #fff 98%, transparent), radial-gradient(2px 2px at 190px 220px, #fff 98%, transparent); background-size: 230px 260px; animation: ny-fall 11s linear infinite; }
+@keyframes ny-fall { to { background-position: 0 260px; } }
+@media (prefers-reduced-motion: reduce) { .ny-snow, .ny-garland i { animation: none; } }
