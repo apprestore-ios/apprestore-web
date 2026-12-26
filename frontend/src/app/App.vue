@@ -82,9 +82,6 @@ const tabs = computed(() => [
     label: 'Аккаунт',
   },
 ])
-const tools = computed(() =>
-  sections.value.filter((section) => ['debug', 'settings', 'storeAdmin'].includes(section.name)),
-)
 const menuOpen = ref(false)
 // The interface is Russian only.
 watch(
@@ -170,10 +167,11 @@ onScopeDispose(
 
 <template>
   <div class="shell app-shell" :class="{ 'menu-open': menuOpen }" @keydown.esc="menuOpen = false">
+    <div class="ny-snow" aria-hidden="true"></div>
     <header class="topbar">
       <RouterLink class="brand" :to="{ name: 'home' }" :aria-label="productDisplayName">
         <img class="brand-mark" src="/logo.svg" alt="" width="34" height="34" />
-        <span>AppRestore <small>Utility</small></span>
+        <span>AppRestore IOS</span>
       </RouterLink>
       <button
         class="icon-button topbar-menu"
@@ -186,16 +184,12 @@ onScopeDispose(
         <Icon :name="menuOpen ? 'close' : 'more'" :size="24" />
       </button>
     </header>
+    <div class="ny-garland" aria-hidden="true"><i v-for="n in 11" :key="n"></i></div>
     <div class="scrim" aria-hidden="true" @click="menuOpen = false"></div>
     <nav id="app-menu" class="menu-sheet" :aria-label="t.menu">
-      <RouterLink
-        v-for="section in tools"
-        :key="section.name"
-        class="side-link"
-        :to="{ name: section.name }"
-      >
-        <Icon :name="section.icon" :size="24" />
-        <span>{{ section.label }}</span>
+      <RouterLink class="side-link" :to="{ name: personal ? 'profile' : 'login' }">
+        <Icon name="profile" :size="24" />
+        <span>{{ personal ? 'Все аккаунты' : 'Вход' }}</span>
       </RouterLink>
       <a class="side-link" :href="supportUrl" target="_blank" rel="noopener noreferrer">
         <Icon name="support" :size="24" />
@@ -205,16 +199,6 @@ onScopeDispose(
         <Icon name="telegram" :size="24" />
         <span>{{ t.channel }}</span>
       </a>
-      <button
-        v-if="session.signedIn"
-        class="side-link danger-link"
-        type="button"
-        :disabled="session.busy"
-        @click="requestLogout"
-      >
-        <Icon name="logout" :size="24" />
-        <span>{{ t.logout }}</span>
-      </button>
     </nav>
     <nav class="tabbar" :aria-label="t.sections">
       <RouterLink
