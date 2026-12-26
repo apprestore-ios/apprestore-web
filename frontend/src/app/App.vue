@@ -33,41 +33,6 @@ const systemNotice = computed(() => !!session.error || session.connectionError)
 const libraryAvailable = computed(
   () => session.current !== null && (!session.current.mode.public || session.authenticated),
 )
-const sections = computed(() => {
-  const personal = session.authenticated && !session.current?.mode.service
-  return [
-    { name: 'catalog', icon: 'app', label: t.value.available, shown: libraryAvailable.value },
-    { name: 'library', icon: 'download', label: t.value.downloads, shown: libraryAvailable.value },
-    {
-      name: 'profile',
-      icon: 'profile',
-      label: t.value.profile,
-      shown: personal,
-      load: loadProfile,
-    },
-    {
-      name: 'debug',
-      icon: 'debug',
-      label: t.value.debug,
-      shown: session.current?.mode.debug,
-      load: loadDebug,
-    },
-    {
-      name: 'settings',
-      icon: 'settings',
-      label: t.value.settings,
-      shown: session.current?.mode.admin,
-      load: loadSettings,
-    },
-    {
-      name: 'storeAdmin',
-      icon: 'library',
-      label: t.value.storeAdmin,
-      shown: session.current?.mode.storeAdmin,
-      load: loadStoreAdmin,
-    },
-  ].filter((section) => section.shown)
-})
 const homeTarget = computed(() =>
   session.authenticated || libraryAvailable.value ? 'catalog' : 'login',
 )
