@@ -151,20 +151,29 @@ onScopeDispose(
     <div class="scrim" aria-hidden="true" @click="menuOpen = false"></div>
     <nav id="app-menu" class="menu-sheet" :aria-label="t.menu">
       <RouterLink
-        class="side-link lime"
+        class="side-link"
         :to="{ name: personal ? 'profile' : 'login' }"
         @click="menuOpen = false"
       >
-        <strong>{{ personal ? 'Все аккаунты' : 'Вход' }}</strong>
-        <small>{{ personal ? 'Переключение и выход' : 'Войти с Apple ID' }}</small>
+        <span class="orb violet"><Icon name="profile" :size="24" /></span>
+        <span>
+          <strong>{{ personal ? 'Все аккаунты' : 'Вход' }}</strong>
+          <small>{{ personal ? 'Переключение и выход' : 'Войти с Apple ID' }}</small>
+        </span>
       </RouterLink>
       <a class="side-link" :href="supportUrl" target="_blank" rel="noopener noreferrer">
-        <strong>Поддержка</strong>
-        <small>Написать в Telegram</small>
+        <span class="orb "><Icon name="support" :size="24" /></span>
+        <span>
+          <strong>Поддержка</strong>
+          <small>Написать в Telegram</small>
+        </span>
       </a>
-      <a class="side-link ink" :href="channelUrl" target="_blank" rel="noopener noreferrer">
-        <strong>Канал</strong>
-        <small>Новости проекта</small>
+      <a class="side-link" :href="channelUrl" target="_blank" rel="noopener noreferrer">
+        <span class="orb sky"><Icon name="telegram" :size="24" /></span>
+        <span>
+          <strong>Канал</strong>
+          <small>Новости проекта</small>
+        </span>
       </a>
     </nav>
     <nav class="tabbar" :aria-label="t.sections">
