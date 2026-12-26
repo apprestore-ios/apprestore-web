@@ -3,25 +3,25 @@
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI',
     system-ui, sans-serif;
   font-synthesis: none;
-  --bg: #eef3fb;
+  --bg: #eef0f3;
   --surface: #ffffff;
-  --text: #0f1a2e;
-  --muted: #46546d;
-  --line: #74829c;
-  --subtle-line: #d6e0f0;
-  --accent: #0a5ad1;
-  --primary: #0b63e5;
+  --text: #111318;
+  --muted: #4a4f59;
+  --line: #6b7080;
+  --subtle-line: #dde0e6;
+  --accent: #2f2be8;
+  --primary: #2f2be8;
   --on-primary: #ffffff;
-  --soft: #e7eefa;
-  --navigation-bg: #e1eaf8;
-  --selected: #dde9ff;
-  --store-accent: #006f80;
-  --store-accent-bg: #d9f2f6;
-  --segment-active: #12305c;
+  --soft: #e5e7ec;
+  --navigation-bg: #ffffff;
+  --selected: #e6e5fd;
+  --store-accent: #111318;
+  --store-accent-bg: #e8fbb0;
+  --segment-active: #111318;
   --on-segment-active: #ffffff;
-  --danger: #c2203b;
+  --danger: #b0103a;
   --danger-bg: #fde8ec;
-  --sharing: #9a4500;
+  --sharing: #8a3d00;
   --warning: #7a4300;
   --warning-bg: #fff0dc;
   --success: #17683c;
@@ -38,17 +38,17 @@
   --tag-red-bg: var(--danger-bg);
   --tag-gray: var(--muted);
   --tag-gray-bg: var(--soft);
-  --shadow: 0 18px 50px -12px #1a3a7a33;
+  --shadow: none;
   --overlay: #0a142a59;
-  --glass: color-mix(in srgb, #ffffff 56%, transparent);
-  --glass-strong: color-mix(in srgb, #ffffff 84%, transparent);
-  --glass-edge: color-mix(in srgb, #ffffff 78%, transparent);
-  --glass-shine: color-mix(in srgb, #ffffff 90%, transparent);
-  --glass-shadow: 0 1px 0 #ffffffcc inset, 0 18px 44px -18px #1a3a7a40, 0 2px 6px #1a3a7a14;
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --glass-edge: #dde0e6;
+  --glass-shine: transparent;
+  --glass-shadow: none;
   --blur: blur(28px) saturate(1.8);
-  --blob-a: #7fb4ff80;
-  --blob-b: #6fe3d066;
-  --blob-c: #ffb8d666;
+  --blob-a: transparent;
+  --blob-b: transparent;
+  --blob-c: transparent;
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -84,28 +84,28 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #0d1018;
-  --surface: #171d2b;
-  --text: #f5f5f7;
-  --muted: #9aa5bd;
-  --line: #7c7c80;
-  --subtle-line: #2a3246;
-  --accent: #7fa9ff;
-  --primary: #3862e3;
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --text: #111318;
+  --muted: #4a4f59;
+  --line: #6b7080;
+  --subtle-line: #dde0e6;
+  --accent: #2f2be8;
+  --primary: #2f2be8;
   --on-primary: #ffffff;
-  --soft: #212a40;
-  --navigation-bg: #111624;
-  --selected: #22335c;
-  --store-accent: #6fe0ee;
-  --store-accent-bg: #0f3340;
-  --segment-active: #3a3a3c;
-  --danger: #ff93a6;
-  --danger-bg: #3a1f2e;
-  --sharing: #ffb577;
-  --warning: #ffd28a;
-  --warning-bg: #3a2c18;
-  --success: #7be0a8;
-  --success-bg: #183428;
+  --soft: #e5e7ec;
+  --navigation-bg: #ffffff;
+  --selected: #e6e5fd;
+  --store-accent: #111318;
+  --store-accent-bg: #e8fbb0;
+  --segment-active: #111318;
+  --danger: #b0103a;
+  --danger-bg: #fde8ec;
+  --sharing: #8a3d00;
+  --warning: #7a4300;
+  --warning-bg: #fff0dc;
+  --success: #17683c;
+  --success-bg: #e1f4e8;
   --tag-blue: var(--accent);
   --tag-blue-bg: var(--selected);
   --tag-purple: var(--store-accent);
@@ -118,17 +118,17 @@
   --tag-red-bg: var(--danger-bg);
   --tag-gray: var(--muted);
   --tag-gray-bg: var(--soft);
-  --shadow: 0 24px 60px #000000a0;
+  --shadow: none;
   --overlay: #000000b8;
-  --glass: #171d2bcc;
-  --glass-strong: #171d2bf2;
-  --glass-edge: #ffffff1f;
-  --glass-shine: color-mix(in srgb, #ffffff 24%, transparent);
-  --glass-shadow: 0 1px 0 #ffffff26 inset, 0 22px 48px -18px #000000b3, 0 2px 8px #00000066;
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --glass-edge: #dde0e6;
+  --glass-shine: transparent;
+  --glass-shadow: none;
   --blob-a: transparent;
   --blob-b: transparent;
   --blob-c: transparent;
-  color-scheme: dark;
+  color-scheme: light;
 }
 * {
   box-sizing: border-box;
@@ -1481,18 +1481,24 @@ button.back-link:not(:disabled):hover {
   color: var(--text);
 }
 
-/* Дизайн основного каталога */
-.menu-sheet .side-link { min-height: 64px; border: 1px solid #ffffff1f; border-radius: 22px; background: #ffffff0a; }
-.menu-sheet .side-link svg { box-sizing: content-box; padding: 8px; border-radius: 12px; background: #243252; }
-.ny-garland { display: flex; justify-content: space-around; height: 26px; margin: 0 16px; }
-.ny-garland i { width: 14px; height: 14px; margin-top: 9px; border-radius: 50%; background: var(--c, #3f7a4d); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, #3f7a4d) 30%, transparent); animation: ny-blink 2.4s ease-in-out infinite alternate; }
-.ny-garland i:nth-child(5n + 2) { --c: #6ea4f5; animation-delay: 0.4s; }
-.ny-garland i:nth-child(5n + 3) { --c: #63498a; }
-.ny-garland i:nth-child(5n + 4) { --c: #8a3038; animation-delay: 0.8s; }
-.ny-garland i:nth-child(5n) { --c: #f3c14b; animation-delay: 1.2s; }
-@keyframes ny-blink { to { opacity: 0.55; } }
-.ny-hat { position: absolute; top: 16px; left: 14px; width: 46px; height: 30px; background: #d92d35; clip-path: polygon(0 100%, 45% 0, 100% 45%, 78% 65%, 72% 100%); transform: rotate(-8deg); }
-.ny-hat + * { margin-top: 0; }
-.ny-snow { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.6; background-image: radial-gradient(3px 3px at 20px 30px, #fff 98%, transparent), radial-gradient(2px 2px at 140px 90px, #fff 98%, transparent), radial-gradient(4px 4px at 90px 180px, #fff 98%, transparent), radial-gradient(2px 2px at 190px 220px, #fff 98%, transparent); background-size: 230px 260px; animation: ny-fall 11s linear infinite; }
-@keyframes ny-fall { to { background-position: 0 260px; } }
-@media (prefers-reduced-motion: reduce) { .ny-snow, .ny-garland i { animation: none; } }
+
+/* Дизайн «Вернуть на место» */
+:root { --r1: 14px; --r2: 18px; --r3: 24px; }
+body { background: var(--bg); }
+body::before { display: none; }
+h1, h2, .brand span, .side-link strong { font-family: 'Unbounded', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; letter-spacing: -0.03em; }
+.app-shell .topbar { background: var(--bg); border: 0; box-shadow: none; backdrop-filter: none; }
+.topbar .brand-mark { display: none; }
+.app-shell .topbar-menu { width: auto; padding: 0 18px; border: 0; border-radius: 14px; background: var(--surface); font-weight: 600; }
+.app-shell .menu-sheet { position: fixed; z-index: 40; inset: calc(64px + env(safe-area-inset-top, 0px)) 0 0 0; display: none; flex-direction: column; justify-content: flex-start; gap: var(--s3); width: auto; max-width: none; max-height: none; margin: 0; padding: var(--s4); overflow-y: auto; border: 0; border-radius: 0; background: var(--bg); transform: none; opacity: 1; visibility: visible; }
+.app-shell.menu-open .menu-sheet { display: flex; }
+.menu-sheet .side-link { display: grid; gap: 6px; flex-shrink: 0; min-height: 96px; padding: 22px 20px; border: 0; border-radius: 24px; background: #fff; color: #111318; text-align: left; text-decoration: none; }
+.menu-sheet .side-link strong { font-size: 22px; }
+.menu-sheet .side-link small { font-size: 14px; }
+.menu-sheet .side-link.lime { background: #c8f23a; }
+.menu-sheet .side-link.ink { background: #111318; color: #fff; }
+.app-shell .tabbar { gap: 4px; padding: 6px; border: 0; border-radius: 20px; background: #111318; box-shadow: none; backdrop-filter: none; }
+.app-shell .tabbar a { border-radius: 14px; color: #fff; }
+.app-shell .tabbar a svg { color: inherit; }
+.app-shell .tabbar a.chosen { background: #c8f23a; color: #111318; box-shadow: none; }
+.button, .panel, .modal { box-shadow: none; }
