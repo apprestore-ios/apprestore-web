@@ -132,11 +132,10 @@ onScopeDispose(
 
 <template>
   <div class="shell app-shell" :class="{ 'menu-open': menuOpen }" @keydown.esc="menuOpen = false">
-    <div class="ny-snow" aria-hidden="true"></div>
     <header class="topbar">
       <RouterLink class="brand" :to="{ name: 'home' }" :aria-label="productDisplayName">
         <img class="brand-mark" src="/logo.svg" alt="" width="34" height="34" />
-        <span>AppRestore IOS</span>
+        <span>AppRestore</span>
       </RouterLink>
       <button
         class="icon-button topbar-menu"
@@ -146,23 +145,26 @@ onScopeDispose(
         aria-controls="app-menu"
         @click="menuOpen = !menuOpen"
       >
-        <Icon :name="menuOpen ? 'close' : 'more'" :size="24" />
+        {{ menuOpen ? 'Закрыть' : 'Меню' }}
       </button>
     </header>
-    <div class="ny-garland" aria-hidden="true"><i v-for="n in 11" :key="n"></i></div>
     <div class="scrim" aria-hidden="true" @click="menuOpen = false"></div>
     <nav id="app-menu" class="menu-sheet" :aria-label="t.menu">
-      <RouterLink class="side-link" :to="{ name: personal ? 'profile' : 'login' }">
-        <Icon name="profile" :size="24" />
-        <span>{{ personal ? 'Все аккаунты' : 'Вход' }}</span>
+      <RouterLink
+        class="side-link lime"
+        :to="{ name: personal ? 'profile' : 'login' }"
+        @click="menuOpen = false"
+      >
+        <strong>{{ personal ? 'Все аккаунты' : 'Вход' }}</strong>
+        <small>{{ personal ? 'Переключение и выход' : 'Войти с Apple ID' }}</small>
       </RouterLink>
       <a class="side-link" :href="supportUrl" target="_blank" rel="noopener noreferrer">
-        <Icon name="support" :size="24" />
-        <span>{{ t.support }}</span>
+        <strong>Поддержка</strong>
+        <small>Написать в Telegram</small>
       </a>
-      <a class="side-link" :href="channelUrl" target="_blank" rel="noopener noreferrer">
-        <Icon name="telegram" :size="24" />
-        <span>{{ t.channel }}</span>
+      <a class="side-link ink" :href="channelUrl" target="_blank" rel="noopener noreferrer">
+        <strong>Канал</strong>
+        <small>Новости проекта</small>
       </a>
     </nav>
     <nav class="tabbar" :aria-label="t.sections">
