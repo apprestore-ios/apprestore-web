@@ -84,18 +84,18 @@
   color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --bg: #000000;
-  --surface: #1c1c1e;
+  --bg: #0d1018;
+  --surface: #171d2b;
   --text: #f5f5f7;
-  --muted: #a1a1a6;
+  --muted: #9aa5bd;
   --line: #7c7c80;
-  --subtle-line: #2c2c2e;
-  --accent: #4ea1ff;
-  --primary: #0066d6;
+  --subtle-line: #2a3246;
+  --accent: #7fa9ff;
+  --primary: #3862e3;
   --on-primary: #ffffff;
-  --soft: #2c2c2e;
-  --navigation-bg: #161618;
-  --selected: #1f2f46;
+  --soft: #212a40;
+  --navigation-bg: #111624;
+  --selected: #22335c;
   --store-accent: #6fe0ee;
   --store-accent-bg: #0f3340;
   --segment-active: #3a3a3c;
@@ -120,9 +120,9 @@
   --tag-gray-bg: var(--soft);
   --shadow: 0 24px 60px #000000a0;
   --overlay: #000000b8;
-  --glass: color-mix(in srgb, #1c1c1e 70%, transparent);
-  --glass-strong: color-mix(in srgb, #1c1c1e 92%, transparent);
-  --glass-edge: color-mix(in srgb, #ffffff 10%, transparent);
+  --glass: #171d2bcc;
+  --glass-strong: #171d2bf2;
+  --glass-edge: #ffffff1f;
   --glass-shine: color-mix(in srgb, #ffffff 24%, transparent);
   --glass-shadow: 0 1px 0 #ffffff26 inset, 0 22px 48px -18px #000000b3, 0 2px 8px #00000066;
   --blob-a: transparent;
@@ -1482,7 +1482,6 @@ button.back-link:not(:disabled):hover {
 }
 
 /* Дизайн основного каталога */
-:root[data-theme='dark'] { --bg: #0d1018; --surface: #171d2b; --muted: #9aa5bd; --subtle-line: #2a3246; --accent: #7fa9ff; --primary: #3862e3; --soft: #212a40; --navigation-bg: #111624; --selected: #22335c; --glass: #171d2bcc; --glass-strong: #171d2bf2; --glass-edge: #ffffff1f; --blob-a: transparent; }
 .menu-sheet .side-link { min-height: 64px; border: 1px solid #ffffff1f; border-radius: 22px; background: #ffffff0a; }
 .menu-sheet .side-link svg { box-sizing: content-box; padding: 8px; border-radius: 12px; background: #243252; }
 .ny-garland { display: flex; justify-content: space-around; height: 26px; margin: 0 16px; }
