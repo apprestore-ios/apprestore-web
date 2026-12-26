@@ -1,30 +1,45 @@
 <script setup lang="ts">
+import Icon from '../components/Icon.vue'
+
 defineProps<{ target: string }>()
 
-const tiles = ['#2f2be8', '#111318', '#fff', '#ff6b45', '#fff', '#c8f23a', '', '#2f2be8', '#111318', '#ff6b45', '#fff', '#9bb0ff']
+const orbs = [
+  ['shieldCheck', 'violet', 'a'], ['key', 'amber', 'b'], ['store', 'pink', 'c'],
+  ['share', 'sky', 'd'], ['library', '', 'e'],
+]
 </script>
 
 <template>
   <main class="home">
-    <div class="home-grid" aria-hidden="true">
-      <span v-for="(color, index) in tiles" :key="index" :class="{ slot: !color }" :style="{ backgroundColor: color || '#fff' }"></span>
+    <div class="space" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <span class="orb core"><Icon name="download" :size="42" /></span>
+      <span v-for="[icon, color, place] in orbs" :key="icon" class="orb" :class="[color, place]">
+        <Icon :name="icon" :size="24" />
+      </span>
     </div>
-    <h1>Верните приложение на место</h1>
-    <p>Приложения, которых нет в App Store, устанавливаются на iPhone прямо из Safari.</p>
-    <RouterLink class="home-btn main" :to="{ name: target }">Открыть каталог</RouterLink>
+    <h1>Ваши приложения возвращаются</h1>
+    <p>Из Safari, без компьютера и кабеля.</p>
+    <RouterLink class="button primary home-btn" :to="{ name: target }">Открыть каталог</RouterLink>
     <a class="home-btn" href="https://t.me/apprestore_ios" target="_blank" rel="noopener noreferrer">Канал в Telegram</a>
   </main>
 </template>
 
 <style>
-.home { display: grid; gap: var(--s4); width: 100%; max-width: 440px; margin: 0 auto; }
-.home-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
-.home-grid span { aspect-ratio: 1; border-radius: 18px; }
-.home-grid .slot { border: 2px dashed #2f2be8; animation: home-fill 3s ease-in-out infinite alternate; }
-@keyframes home-fill { to { box-shadow: inset 0 0 0 40px #c8f23a; } }
-.home h1 { margin: var(--s2) 0 0; font-size: clamp(28px, 8vw, 38px); line-height: 1.12; }
-.home p { margin: 0; color: var(--muted); }
-.home .home-btn { display: grid; place-items: center; min-height: 52px; border-radius: 14px; background: #fff; color: #111318; font-weight: 600; text-decoration: none; }
-.home .home-btn.main { background: #2f2be8; color: #fff; }
-@media (prefers-reduced-motion: reduce) { .home-grid .slot { animation: none; } }
+.home { display: grid; gap: var(--s3); width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+.space { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+.space i { position: absolute; inset: 0; border: 1px solid #ffffff1a; border-radius: 50%; }
+.space i:nth-child(2) { inset: 42px; border-color: #ffffff2b; }
+.space i:nth-child(3) { inset: 82px; border-color: #3dffc066; }
+.space .orb { position: absolute; }
+.space .core { top: 105px; left: 105px; width: 90px; height: 90px; border-radius: 30px; }
+.space .a { top: 30px; left: 30px; }
+.space .b { top: 176px; left: 248px; }
+.space .c { top: 24px; left: 218px; }
+.space .d { top: 204px; left: 26px; }
+.space .e { top: 256px; left: 142px; }
+.home h1 { margin: var(--s2) 0 0; font-size: clamp(24px, 7vw, 30px); line-height: 1.3; }
+.home p { margin: 0 0 var(--s2); color: var(--muted); }
+.home .home-btn { display: grid; place-items: center; min-height: 50px; border-radius: 25px; font-weight: 600; text-decoration: none; }
+.home a.home-btn:not(.primary) { border: 1px solid #ffffff24; background: #ffffff0f; color: var(--text); }
 </style>
