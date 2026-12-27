@@ -20,6 +20,7 @@ import ListMenu from '../components/ListMenu.vue'
 import MenuButton from '../components/MenuButton.vue'
 import MessageDialog from '../components/MessageDialog.vue'
 import Modal, { waitModalClose } from '../components/Modal.vue'
+import Showcase from '../components/Showcase.vue'
 import StoreCatalogRow from '../components/StoreCatalogRow.vue'
 import AppTable from './AppTable.vue'
 import { appColumns } from './columns.ts'
@@ -160,9 +161,15 @@ function openDetails() {
 
 <template>
   <div>
+    <Showcase
+      v-if="!list.query && list.rows.length"
+      :rows="list.rows"
+      :busy="busy"
+      @get="(index) => downloadRow(list.rows[index]!)"
+    />
     <AppTable
       v-model:query="list.query"
-      class="store-catalog-table"
+      class="store-catalog-table catalog-grid"
       :list="list"
       :columns="columns"
       :label="t.sourceAppRestoreStore"
