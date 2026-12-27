@@ -1484,7 +1484,7 @@ button.back-link:not(:disabled):hover {
 
 /* Дизайн «Орбита» */
 :root { --r1: 18px; --r2: 22px; --r3: 28px; --mint: #3dffc0; --violet: #9b6bff; --pink: #ff5fa8; --sky: #35b8ff; --amber: #ffb340; }
-body { background: radial-gradient(circle at 85% 0, #0f6b5c, transparent 42%), radial-gradient(circle at 0 70%, #4a1f9c, transparent 45%), var(--bg); background-attachment: fixed; }
+body { background: radial-gradient(circle at 85% 0, #0f6b5c, transparent 42%), radial-gradient(circle at 0 70%, #4a1f9c, transparent 45%), var(--bg); }
 body::before { display: none; }
 h1, h2 { font-family: 'Comfortaa', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; }
 .app-shell .topbar { background: transparent; border: 0; box-shadow: none; }
@@ -1524,3 +1524,20 @@ button.primary, .button.primary { border: 0; border-radius: 22px; background: li
   .overlay { align-items: end; padding: 0; }
   .modal { width: 100%; max-width: none; border-radius: 28px 28px 0 0; }
 }
+/* Окна всегда выше нижнего бара */
+html body .overlay { z-index: 60; }
+html body .choice-popover, html body .page-size-popover { z-index: 70; }
+html body .overlay, html body .modal, html body .choice-popover, html body .page-size-popover { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body .modal, html body .choice-popover, html body .page-size-popover { background: var(--surface); }
+html body .modal-body { padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom, 0px)); }
+input[type='radio'] { -webkit-appearance: none; appearance: none; flex-shrink: 0; width: 22px; height: 22px; margin: 0; border: 2px solid var(--line); border-radius: 50%; background: transparent; }
+input[type='radio']:checked { border: 7px solid var(--mint); background: var(--bg); }
+input[type='radio']:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+input[type='radio']:disabled { opacity: 0.5; }
+/* Очередь загрузок */
+.downloads-table tbody tr { background: linear-gradient(120deg, #262958, #1c1d42); box-shadow: inset 4px 0 0 var(--violet); }
+.downloads-table tbody tr:nth-child(3n + 2) { box-shadow: inset 4px 0 0 var(--mint); }
+.downloads-table tbody tr:nth-child(3n) { box-shadow: inset 4px 0 0 var(--pink); }
+.downloads-table tbody tr.selected { background: var(--selected); }
+.downloads-table .badge { padding: 4px 10px; border-radius: 20px; background: #3dffc024; color: var(--mint); }
+.downloads-table .badge.warning { background: var(--warning-bg); color: var(--warning); }
