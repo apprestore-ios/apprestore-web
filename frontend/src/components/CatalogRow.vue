@@ -54,6 +54,9 @@ defineEmits<{ toggle: []; activate: [] }>()
     <td class="detail-cell purchased-cell">
       {{ purchaseDate(row.purchasedAt) }}
     </td>
+    <td class="get-cell">
+      <button type="button" :disabled="busy" @click.stop="$emit('activate')">{{ t.download }}</button>
+    </td>
   </TableRow>
 </template>
 

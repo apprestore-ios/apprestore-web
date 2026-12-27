@@ -68,6 +68,9 @@ const mobileVersionLine = computed(() =>
     <td class="detail-cell purchased-cell">
       {{ releasedLabel || t.noValue }}
     </td>
+    <td class="get-cell">
+      <button type="button" :disabled="busy" @click.stop="$emit('activate')">{{ t.download }}</button>
+    </td>
   </TableRow>
 </template>
 
