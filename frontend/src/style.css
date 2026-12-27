@@ -1541,3 +1541,21 @@ input[type='radio']:disabled { opacity: 0.5; }
 .downloads-table tbody tr.selected { background: var(--selected); }
 .downloads-table .badge { padding: 4px 10px; border-radius: 20px; background: #3dffc024; color: var(--mint); }
 .downloads-table .badge.warning { background: var(--warning-bg); color: var(--warning); }
+/* Витрина каталога: сетка по три в ряд */
+.list-section .catalog-grid table { display: block; width: 100%; }
+.list-section .catalog-grid thead { display: none; }
+.list-section .catalog-grid tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 8px; }
+.list-section .catalog-grid tbody tr { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-width: 0; height: auto; padding: 6px 2px; border: 0; border-radius: 22px; background: transparent; box-shadow: none; }
+.list-section .catalog-grid tbody tr:not(:has(.app-cell)) { grid-column: 1 / -1; }
+.list-section .catalog-grid tbody tr.selected { background: var(--selected); }
+.list-section .catalog-grid tbody td { display: block; width: auto; min-width: 0; max-width: 100%; padding: 0; border: 0; text-align: center; }
+.list-section .catalog-grid tbody :is(.detail-cell, .app-meta) { display: none; }
+.list-section .catalog-grid .app-summary { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.list-section .catalog-grid .app-summary > :first-child, .list-section .catalog-grid .app-summary > :first-child img { width: 80px; height: 80px; border-radius: 22px; }
+.list-section .catalog-grid .app-info strong { display: -webkit-box; overflow: hidden; min-height: 2.6em; font-size: 12px; line-height: 1.3; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.list-section .catalog-grid tbody td.check-col { position: absolute; z-index: 1; top: 0; right: 0; }
+.list-section .catalog-grid .badge:not(.warning, .downloaded-badge) { display: none; }
+.list-section .catalog-grid .badge { font-size: 10px; }
+.list-section .catalog-grid .get-cell button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: #3dffc024; color: var(--mint); font-size: 12px; font-weight: 700; }
+.poster img, .poster > :first-child { width: 60px; height: 60px; border-radius: 16px; }
+.list-section .catalog-grid .check-col .checkbox { width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; }
