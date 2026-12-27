@@ -1557,5 +1557,9 @@ input[type='radio']:disabled { opacity: 0.5; }
 .list-section .catalog-grid .badge:not(.warning, .downloaded-badge) { display: none; }
 .list-section .catalog-grid .badge { font-size: 10px; }
 .list-section .catalog-grid .get-cell button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: #3dffc024; color: var(--mint); font-size: 12px; font-weight: 700; }
-.poster img, .poster > :first-child { width: 60px; height: 60px; border-radius: 16px; }
 .list-section .catalog-grid .check-col .checkbox { width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; }
+/* Кнопки «Скачать» на одной линии */
+.list-section .catalog-grid tbody tr { align-self: stretch; }
+.list-section .catalog-grid .app-info strong { height: 2.6em; }
+.list-section .catalog-grid tbody td.status-cell:not(:has(.badge.warning, .downloaded-badge)) { display: none; }
+.list-section .catalog-grid tbody td.get-cell { margin-top: auto; }
