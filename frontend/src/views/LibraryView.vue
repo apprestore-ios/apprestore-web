@@ -26,6 +26,7 @@ import { errorText, t, useErrorMessage } from '../i18n/index.ts'
 import { downloadFile } from '../platform/browser.ts'
 import ConfirmationContent from '../components/ConfirmationContent.vue'
 import Icon from '../components/Icon.vue'
+import DownloadHero from '../components/DownloadHero.vue'
 import LibraryRow from '../components/LibraryRow.vue'
 import ListMenu from '../components/ListMenu.vue'
 import MenuButton from '../components/MenuButton.vue'
@@ -479,6 +480,7 @@ function retryDownloads(ids: string[], task: string) {
           @changed="syncShares"
         />
       </template>
+      <DownloadHero v-if="!showingShares && list.rows.length" :rows="list.rows" />
       <AppTable
         v-show="!showingShares"
         v-model:query="list.query"
