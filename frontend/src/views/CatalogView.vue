@@ -11,7 +11,6 @@ import { useCatalog } from '../composables/useCatalog.ts'
 import { useListScreen } from '../composables/useListScreen.ts'
 import { percent } from '../i18n/format.ts'
 import { errorText, t, useErrorMessage } from '../i18n/index.ts'
-import Showcase from '../components/Showcase.vue'
 import CatalogRow from '../components/CatalogRow.vue'
 import ConfirmationContent from '../components/ConfirmationContent.vue'
 import Icon from '../components/Icon.vue'
@@ -207,12 +206,6 @@ function startDownloads(versions: DownloadVersion[]) {
           </li>
         </ul>
       </div>
-      <Showcase
-        v-if="showingAppStore && signedIn && !list.query && list.rows.length"
-        :rows="list.rows"
-        :busy="busy"
-        @get="(index) => downloadRow(list.rows[index]!)"
-      />
       <AppTable
         class="catalog-grid"
         v-show="showingAppStore && signedIn"

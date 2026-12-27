@@ -21,25 +21,26 @@ const orbs = [
     <h1>Ваши приложения возвращаются</h1>
     <p>Из Safari, без компьютера и кабеля.</p>
     <RouterLink class="button primary home-btn" :to="{ name: target }">Открыть каталог</RouterLink>
-    <a class="home-btn" href="https://t.me/apprestore_ios" target="_blank" rel="noopener noreferrer">Канал в Telegram</a>
   </main>
 </template>
 
 <style>
-.home { display: grid; gap: var(--s3); width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
-.space { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+html:has(.home), body:has(.home) { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.app-shell .content:has(.home) { min-height: 0; }
+.home { --orbit: min(300px, 80vw, 36dvh); display: grid; gap: var(--s3); width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+.space { position: relative; width: var(--orbit); height: var(--orbit); margin: 0 auto; }
 .space i { position: absolute; inset: 0; border: 1px solid #ffffff1a; border-radius: 50%; }
-.space i:nth-child(2) { inset: 42px; border-color: #ffffff2b; }
-.space i:nth-child(3) { inset: 82px; border-color: #3dffc066; }
-.space .orb { position: absolute; }
-.space .core { top: 105px; left: 105px; width: 90px; height: 90px; border-radius: 30px; }
-.space .a { top: 30px; left: 30px; }
-.space .b { top: 176px; left: 248px; }
-.space .c { top: 24px; left: 218px; }
-.space .d { top: 204px; left: 26px; }
-.space .e { top: 256px; left: 142px; }
-.home h1 { margin: var(--s2) 0 0; font-size: clamp(24px, 7vw, 30px); line-height: 1.3; }
-.home p { margin: 0 0 var(--s2); color: var(--muted); }
+.space i:nth-child(2) { inset: 14%; border-color: #ffffff2b; }
+.space i:nth-child(3) { inset: 27%; border-color: #3dffc066; }
+.space .orb { position: absolute; width: 16%; height: 16%; border-radius: 30%; }
+.space .orb svg { width: 50%; height: 50%; }
+.space .core { top: 35%; left: 35%; width: 30%; height: 30%; }
+.space .a { top: 10%; left: 10%; }
+.space .b { top: 59%; left: 82%; }
+.space .c { top: 8%; left: 73%; }
+.space .d { top: 68%; left: 9%; }
+.space .e { top: 84%; left: 47%; }
+.home h1 { margin: var(--s2) 0 0; font-size: clamp(22px, 6.5vw, 30px); line-height: 1.3; }
+.home p { margin: 0; color: var(--muted); }
 .home .home-btn { display: grid; place-items: center; min-height: 50px; border-radius: 25px; font-weight: 600; text-decoration: none; }
-.home a.home-btn:not(.primary) { border: 1px solid #ffffff24; background: #ffffff0f; color: var(--text); }
 </style>
